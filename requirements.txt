@@ -1,0 +1,14 @@
+numpy
+pandas
+matplotlib
+seaborn
+pydicom
+scikit-learn
+opencv-python
+imageio
+jupyter
+jupyterlab
+Pillow
+tqdm
+scipy
+requests
