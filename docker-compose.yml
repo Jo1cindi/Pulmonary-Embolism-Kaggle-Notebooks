@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  pe-notebook:
+    build: .
+    ports:
+      - "8888:8888"
+    volumes:
+      # Mount your notebooks
+      - ./notebooks:/app/notebooks
+      # Mount your dataset from rclone
+      # - ~/GoogleDrive/Pulmonary Embolism Dataset:/app/data   # Mac/Linux
+    environment:
+      - JUPYTER_TOKEN=yourpassword
