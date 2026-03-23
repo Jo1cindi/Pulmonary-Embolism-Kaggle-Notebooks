@@ -3,14 +3,16 @@ version: '3.8'
 services:
   pe-notebook:
     build: .
+    image: pe-research-env:latest
+    container_name: pe_jupyter_env
     ports:
       - "8888:8888"
     volumes:
-      # Mount your notebooks
-      - ./notebooks:/app/notebooks
-      # Mount your dataset from rclone
-      - ~/GoogleDrive/Pulmonary Embolism Dataset:/app/data   # Mac/Linux
+      - ./Notebooks:/app/notebooks
+      - "~/GoogleDrive/Pulmonary Embolism Dataset:/app/data:ro"
     env_file:
-      - .env
+      - .env  
     environment:
-      - JUPYTER_TOKEN=${JUPYTER_TOKEN}
+      # This fetches the value from your .env file
+      - JUPYTER_TOKEN=${MY_JUPYTER_PASSWORD}
+    restart: unless-stopped
